@@ -2,17 +2,17 @@ import { state } from "./state.js";
 
 const OFFERS = [
   {
-    from: "2026-08-02",
-    to: "2026-08-14",
+    from: "2026-09-07",
+    to: "2026-09-17",
 
     day: {
-      weekday: 600,
-      weekend: 600,
+      weekday: 550,
+      weekend: 550,
     },
 
     night: {
-      weekday: 900,
-      weekend: 1100,
+      weekday: 1000,
+      weekend: 1200,
     },
   },
 ];

@@ -55,7 +55,7 @@ body {
   background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(255, 255, 255, 0.65) 0%, transparent 80%);
 }
 
-#site-header {
+/* #site-header {
   position: absolute;
   top: 1rem;
   left: 50%;
@@ -79,6 +79,53 @@ body {
   background-color: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+} */
+
+#site-header {
+  position: fixed;
+  /* Changed from absolute to fixed */
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  max-width: 1280px;
+  z-index: 50;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), top 0.3s;
+  /* Smooth animations */
+}
+
+/* State 1: When scrolling down, slide the header completely out of view */
+#site-header.is-hidden {
+  transform: translate(-50%, -120%);
+}
+
+/* State 2: When sticky and active, tighten the padding and drop top margin slightly */
+#site-header.is-sticky {
+  top: 0.5rem;
+  width: 95%;
+  /* Slightly expands to feel anchored while scrolling */
+}
+
+#header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--border-light);
+  border-radius: 100px;
+  padding: 0.6rem 1.5rem;
+  box-shadow: 0 4px 24px rgba(5, 150, 105, 0.08), 0 1px 4px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s;
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Enhance header background and depth when active on scroll */
+#site-header.is-sticky #header-inner {
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.02);
+  border-color: rgba(5, 150, 105, 0.15);
+  /* Adds a subtle hint of your brand green to the border */
 }
 
 #header-brand {
@@ -196,6 +243,8 @@ body {
   color: var(--green);
 }
 
+
+/* Footer Css*/
 footer {
   background: #0f172a;
   color: #94a3b8;

@@ -157,6 +157,65 @@
 
         <div class="wave-divider"></div>
 
+        <!-- Offer section -->
+        <div class="offer-wrap">
+            <section class="offer-card" id="turf-offer-section" data-offer-start="2026-09-07"
+                data-offer-end="2026-09-17" role="region" aria-label="Morning slot offer">
+
+                <button class="offer-close" id="offerClose" aria-label="Dismiss offer">&times;</button>
+
+                <span class="offer-eyebrow"><span class="dot"></span> Sep 7 &ndash; Sep 17</span>
+
+                <h2 class="offer-heading">Beat the heat,<br><span class="accent">play in the morning</span></h2>
+
+                <p class="offer-copy">Every slot between 6 AM and 6 PM is flat-rate for the next 10 days &mdash; every
+                    day of the week, no exceptions.</p>
+
+                <div class="offer-price">
+                    <span class="old">&#8377;900</span>
+                    <span class="new">&#8377;550</span>
+                    <span class="unit">/ slot</span>
+                </div>
+
+                <div class="offer-actions">
+                    <a class="offer-cta" type="button" href="/booking" aria-label="Book a morning slot">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="3" />
+                            <path d="M16 2v4M8 2v4M3 10h18" />
+                        </svg>
+                        Book a morning slot
+                    </a>
+                    <a class="offer-terms" href="/offer-terms">Offer terms <span aria-hidden="true">&rarr;</span></a>
+                </div>
+
+                <div class="offer-stats">
+                    <div class="offer-stat"><span class="num">6 AM&ndash;6 PM</span><span class="label">Valid slot
+                            window</span></div>
+                    <div class="offer-stat"><span class="num">All 7 days</span><span class="label">Including
+                            weekends</span></div>
+                    <div class="offer-stat"><span class="num" id="offerEndsStat">Sep 17</span><span class="label">Offer
+                            ends</span></div>
+                </div>
+
+                <div class="offer-ticker">
+                    <div class="offer-track">
+                        <span class="offer-msg">Flat &#8377;550 morning slots <span class="sep">&bull;</span> 6
+                            AM&ndash;6 PM <span class="sep">&bull;</span> <span class="sep">&bull;</span>
+                            all 7 days <span class="sep">&bull;</span> ends Sep 17 <span
+                                class="sep">&bull;</span></span>
+                        <span class="offer-msg">Flat &#8377;550 morning slots <span class="sep">&bull;</span> 6
+                            AM&ndash;6 PM <span class="sep">&bull;</span> <span class="sep">&bull;</span>
+                            all 7 days <span class="sep">&bull;</span> ends Sep 17 <span
+                                class="sep">&bull;</span></span>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+        <div class="wave-divider"></div>
+
         <!-- ── HOW IT WORKS ── -->
         <section class="section">
             <div class="section-intro">
@@ -487,9 +546,39 @@
             .addEventListener("click", function () {
                 document.getElementById("mobile-menu").classList.toggle("hidden");
             });
+        document.addEventListener("DOMContentLoaded", () => {
+            const header = document.getElementById("site-header");
+            let lastScrollY = window.scrollY;
+            const stickyThreshold = 80; // Distance in pixels before sticky effects trigger
+
+            window.addEventListener("scroll", () => {
+                const currentScrollY = window.scrollY;
+
+                // 1. Handle Sticky Class (adds shadow and background strength)
+                if (currentScrollY > stickyThreshold) {
+                    header.classList.add("is-sticky");
+                } else {
+                    header.classList.remove("is-sticky");
+                }
+
+                // 2. Handle Smart-Hide Behavior
+                // Only hide if scrolled past the threshold to prevent glitching at the very top
+                if (currentScrollY > lastScrollY && currentScrollY > stickyThreshold) {
+                    // Scrolling Down -> Hide Header
+                    header.classList.add("is-hidden");
+                } else {
+                    // Scrolling Up -> Reveal Header
+                    header.classList.remove("is-hidden");
+                }
+
+                // Update position cache
+                lastScrollY = currentScrollY;
+            });
+        });
     </script>
 
     <script type="module" src="/js/index.js" defer></script>
+    <script type="module" src="/js/offer.js" defer></script>
 </body>
 
 </html>
