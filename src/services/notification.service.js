@@ -8,8 +8,15 @@ const formatISTTime = date =>
     hour12: true,
   });
 export const sendBookingConfirmationNotifications = async booking => {
-  const { _id, customerName, customerEmail, start, end, advanceAmount } =
-    booking;
+  const {
+    _id,
+    customerName,
+    customerEmail,
+    start,
+    end,
+    advanceAmount,
+    totalAmount,
+  } = booking;
 
   console.log(booking);
   const bookingId = _id.toString(); // Use MongoDB object ID as booking number
@@ -169,6 +176,10 @@ export const sendBookingConfirmationNotifications = async booking => {
                   <tr>
                     <td style="font-weight:bold;">End Time:</td>
                     <td>${endTime}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:bold;">Total Amount:</td>
+                    <td>${totalAmount}</td>
                   </tr>
                   <tr>
                     <td style="font-weight:bold;">Amount Paid:</td>

@@ -1,5 +1,8 @@
 import { state } from "./state.js";
 
+const toIST = d =>
+  new Date(d.getTime() + (d.getTimezoneOffset() + 330) * 60000);
+
 const OFFERS = [
   {
     from: "2026-09-07",
@@ -52,6 +55,12 @@ function getRatesForDate(date) {
 export function calculateAmount(start, end) {
   if (!(start instanceof Date) || !(end instanceof Date)) return resetZero();
 
+  start = toIST(start);
+  end = toIST(end);
+
+  console.log("Start:", start);
+  console.log("End:", end);
+
   // handle next day if end <= start
   if (end <= start) {
     end = new Date(end);
@@ -80,13 +89,18 @@ export function calculateAmount(start, end) {
     end = closing;
   }
 
+  if (current >= end) {
+    return resetZero();
+  }
+
   // Determine the "business day" ONCE for the whole session.
   // A session starting before 6AM (e.g. the 12AM-1AM closing hour)
   // belongs to the PREVIOUS calendar day's late-night session.
   const businessDayRef = new Date(start);
-  if (start.getHours() < 6) {
-    businessDayRef.setDate(businessDayRef.getDate() - 1);
-  }
+  console.log("Business Day Reference:", businessDayRef);
+  // if (start.getHours() < 6) {
+  //   businessDayRef.setDate(businessDayRef.getDate() - 1);
+  // }
 
   const rates = getRatesForDate(businessDayRef);
   const isWeekendDay = [0, 6].includes(businessDayRef.getDay());
