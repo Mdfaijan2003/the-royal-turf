@@ -17,6 +17,20 @@ const OFFERS = [
       weekend: 1200,
     },
   },
+  {
+    from: "2026-12-10",
+    to: "2026-12-27",
+
+    day: {
+      weekday: 549,
+      weekend: 549,
+    },
+
+    night: {
+      weekday: 799,
+      weekend: 799,
+    },
+  },
 ];
 
 const NORMAL_RATES = {
